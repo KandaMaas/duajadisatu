@@ -4,15 +4,18 @@ export default function LandingPage({loginGoogle}){
     <>
             <div className="login-container">
                 <div className="header-login">
-                    <h1>Almost There!</h1>
-                    <p>Cukup login tanpa buat email dan password baru</p>
+                    <h1>Your connection awaits!</h1>
+                    <h4>Start meeting new people here</h4>
                 </div>
-                <div onClick={loginGoogle} className="button-login">
-                    <img className="g-logo" src="src/assets/google_icon.png"/>
-                    <p>Continue with Google </p> 
+                <div className="middle-login-container">
+                    <p>Sign in with Your Google account</p>
+                    <div className="button-login" onClick={loginGoogle}>
+                        <img className="g-logo" src="../src/assets/images/Asset_UI_Logo_Google.png"/>
+                        <p>Continue with Google </p> 
+                    </div>
                 </div>
                 <div className="footer">
-                    <p>No worries! Data kamu hanya digunakan untuk keperluan event ini</p>
+                    <p>Your data will only be used for this event</p>
                 </div>
             </div>
         </>)

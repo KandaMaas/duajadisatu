@@ -1,128 +1,266 @@
+/* Layout Utama */
+.output-main {
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 1rem 0.5rem;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
 /* Header */
-header {
+.output-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  width: 90%;
-  margin: 0 auto;
+  width: 92%;
+  margin-bottom: 1.5rem;
+  margin-top: 0.5rem;
 }
 
 h1 {
-  font-size: 1.4rem;
-  margin: 0.5em 0;
+  font-size: 1.25rem;
+  margin: 0;
   color: white;
+  font-weight: 700;
 }
 
 .chat-icon {
   color: white;
-  font-size: 1.5rem;
+  font-size: 1.3rem;
 }
 
-/* Card Container */
+/* Slider / Carousel Container */
+.slider-container {
+  width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE/Edge */
+  padding: 1rem 0;
+  display: flex;
+  justify-content: flex-start;
+  scroll-snap-type: x mandatory;
+}
+
+.slider-container::-webkit-scrollbar {
+  display: none; /* Chrome/Safari */
+}
+
+.slider-track {
+  display: flex;
+  gap: 1.5rem;
+  padding: 0 calc(50% - 140px); /* Memposisikan kartu aktif tepat di tengah layar */
+  width: max-content;
+}
+
+/* Card Container ala Desain Referensi */
 .card-container {
-  width: 90%;
-  margin: 1rem auto;
-  padding: 0.5rem;
+  position: relative;
+  width: 280px;
+  min-width: 280px;
+  margin-top: 35px; /* Memberi ruang untuk foto profil yang melayang di atas */
+  padding: 3rem 1.2rem 1.5rem 1.2rem;
   box-sizing: border-box;
-  border-radius: 16px;
-  background-image: url("../images/bg-output.jpeg");
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
+  border-radius: 20px;
+  background : linear-gradient( to bottom,
+            #050505 -10%,
+            /* #ffffff 45%, */
+            #646464 100%);
+  border: 1px solid rgba(255, 255, 255, 0.2);
   display: flex;
   flex-direction: column;
   color: white;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+  scroll-snap-align: center;
+}
+
+/* Foto Profil Melayang di Atas Card */
+.user-photo-wrapper {
+  position: absolute;
+  top: -40px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.user-photo {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background-color: #b03a7c;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  font-weight: bold;
+  color: white;
+  overflow: hidden;
+  border: 3px solid rgba(255, 255, 255, 0.3)!important;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
 }
 
 /* Judul / Nama User */
 .title {
   text-align: center;
-  font-size: 1rem;
+  font-size: 1.2rem;
   font-weight: bold;
-  margin-bottom: 0.75rem;
+  margin-bottom: 1rem;
   display: block;
 }
 
-/* Bagian Detail (Foto + Traits) */
-.details {
+/* Detail List (Umur, Tinggi, Instagram) */
+.details-list {
   display: flex;
-  align-items: center;
-  justify-content: space-evenly;
-  gap: 2rem;
-  width: 90%;
-  margin-bottom: 1rem;
+  flex-direction: column;
+  gap: 0.6rem;
+  width: 100%;
+  margin-bottom: 1.2rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding-bottom: 1rem;
 }
 
-/* Foto Profil / Inisial */
-.user-photo {
-  width: 80px;
-  height: 80px;
-  border-radius: 50%;
-  background-color: #b03a7c; /* Warna background jika berupa inisial huruf */
+.detail-row {
   display: flex;
+  justify-content: space-between;
   align-items: center;
-  justify-content: center;
-  font-size: 2.2rem;
-  font-weight: bold;
-  color: white;
-  flex-shrink: 0;
+  font-size: 0.85rem;
+}
+
+.detail-label {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.detail-value {
+  color: #ffffff;
+  font-weight: 500;
+  text-align: right;
+  max-width: 150px;
   overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
-/* Grid Kategori / Traits (2 Kolom) */
+/* Label Traits */
+.traits-section-title {
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-align: center;
+  margin-bottom: 0.6rem;
+  color: rgba(255, 255, 255, 0.9);
+}
+
 .traits-label {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 0.5rem;
-  flex-grow: 1;
+  width: 100%;
+  margin-bottom: 1.5rem;
 }
 
-/* Capsule Tag */
 .trait {
-  border: 1px solid rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.3);
   border-radius: 20px;
-  text-align: center;
-  background: rgba(255, 255, 255, 0.1);
-  width: 100%;
-  min-width: 90px;
-}
-
-.trait-text {
-  padding: 0.25rem 0.4rem;
-  margin: 0;
-  font-size: 0.68rem;
-  color: white;
-  white-space: nowrap;
-}
-
-/* Bar Instagram */
-.instagram {
-  background-color: white;
-  color: black;
-  width: 100%;
+  background: rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  padding: 0.4rem 0.6rem;
   box-sizing: border-box;
-  border-radius: 8px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0.4rem 0.75rem;
-  font-size: 0.85rem;
-  font-weight: 600;
+  height: 36px;            /* Memastikan tinggi setiap kotak persis sama */
+  overflow: hidden;        /* Menyembunyikan teks yang keluar batas */
+  position: relative;
+  width: 100%;
 }
-
-/* Helper Class untuk Layout Instagram (Opsional) */
-.ig-left {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
+.trait:hover .trait-text,
+.trait-text.long-text {
+  /* Opsional: Membuat animasi geser otomatis jika teksnya panjang */
+  animation: marqueeText 6s linear infinite;
 }
-
-.signOut-btn {
-  width: 30%;
-  line-height: 1.5rem;
+.trait-text {
+  margin: 0;
+  font-size: 0.7rem;
   color: white;
-  background-color: #b03a7c;
+  text-align: center;
+  white-space: nowrap;
+  /* text-align: center; */
+  margin: auto;
+}
+
+/* Tombol Mulai Chat */
+.chat-btn-action {
+  width: 100%;
+  padding: 0.7rem;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #d23369 0%, #a02050 100%);
+  color: #fff;
   border: none;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 0.9rem;
+  box-shadow: 0 4px 10px rgba(210, 51, 105, 0.4);
+  transition: opacity 0.2s;
+}
+
+.chat-btn-action:hover {
+  opacity: 0.9;
+}
+
+/* Tombol Mailbox di Bawah Slider */
+.mailbox-btn-action {
+  width: 70%;
+  max-width: 250px;
+  padding: 0.6rem;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #2e6f40 0%, #1c4427 100%);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 0.9rem;
+  margin-top: 1rem;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+/* Tombol Sign Out */
+.signOut-btn {
+  width: 40%;
+  padding: 0.5rem;
+  color: white;
+  background-color: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.3);
   border-radius: 10px;
-  bottom:10px;
+  margin-top: 1rem;
+  margin-bottom: 2rem;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.8rem;
+}
+
+/* Styling Badge Angka Belum Dibaca pada Ikon Header */
+.header-unread-badge {
+  position: absolute;
+  top: -5px;
+  right: -8px;
+  background-color: #ff334b;
+  color: #ffffff;
+  border-radius: 50%;
+  min-width: 18px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.65rem;
+  font-weight: bold;
+  padding: 0 4px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+@keyframes marqueeText {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
 }

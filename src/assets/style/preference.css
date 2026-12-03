@@ -1,616 +1,439 @@
 /* =====================================================
-   RESET
+   RESET & FORM CONTAINER
 ===================================================== */
 
-* {
-  box-sizing: border-box;
+.preference-form-pref {
+  width: 100%;
+  min-height: 100dvh;
+  position: relative;
 }
-
 
 /* =====================================================
    MAIN CONTAINER
 ===================================================== */
 
-.preference-container {
+.preference-container-pref {
   position: relative;
-
   width: 100%;
-  min-height: 100vh;
-
-  padding: 31px 10px 65px;
-
-  background: #0d0d0d;
+  max-width: 430px;
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding: 24px 18px 96px;
+  background-image:url('../images//Asset_UI_BG_Quiz.png');
   color: #ffffff;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  overflow-x: hidden;
+  display:flex;
+  flex-direction: column;
+  /* align-items: center; */
+  justify-content: space-between;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  /* gap: 2.5em */
+
 }
-
-
-/* =====================================================
-   TOP PROGRESS LINE
-===================================================== */
-
-.preference-container::before {
-  content: "";
-
-  position: absolute;
-
-  top: 13px;
-  left: 10px;
-
-  width: 77px;
-  height: 2px;
-
-  background: #c13d88;
-
-  border-radius: 2px;
-}
-
-
-/* =====================================================
-   TOP PAGE NUMBER
-===================================================== */
-
-.preference-container::after {
-  content: "1/2";
-
-  position: absolute;
-
-  top: 12px;
-  right: 10px;
-
-  color: #aaaaaa;
-
-  font-size: 6px;
-  line-height: 1;
-}
-
 
 /* =====================================================
    HEADER
 ===================================================== */
 
-.header-preference {
-  margin: 0 0 27px;
+.header-preference-pref {
+  margin: 6px 0 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 5px;
 }
 
-
-.header-preference h1 {
-  margin: 0 0 4px;
-
+.header-preference-pref h1 {
+  margin: 0 auto;
   color: #ffffff;
-
-  font-size: 14px;
-  line-height: 1.2;
-
-  font-weight: 500;
+  font-size: 20px;
+  line-height: 25px;
+  font-weight: 700;
+  letter-spacing: -0.2px;
 }
 
-
-.preference-font-sub-header {
+.preference-font-sub-header-pref {
   margin: 0;
-
-  color: #8d8d8d;
-
-  font-size: 7px;
-  line-height: 1.3;
-
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 12px;
+  line-height: 16px;
   font-weight: 400;
 }
 
+/* =====================================================
+   ILLUSTRATION SLOT
+===================================================== */
+
+.preference-illustration-box-pref {
+  width: 100%;
+  max-width: 240px;
+  min-height: 165px;
+  margin: 14px auto 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.45);
+  font-size: 11px;
+}
+
+.preference-illustration-box-pref img {
+  width: 100%;
+  max-width: 215px;
+  max-height: 195px;
+  object-fit: contain;
+  display: block;
+}
 
 /* =====================================================
    RANGE SECTION
 ===================================================== */
 
-.range-section {
+.range-section-pref {
   width: 100%;
-
-  margin: 0 0 21px;
+  padding: 0;
+  margin: 0 0 22px;
 }
 
-
-.preference-label {
+.preference-label-pref {
   display: block;
-
-  margin: 0 0 9px;
-
-  color: #ffffff;
-
-  font-size: 8px;
-  line-height: 1.2;
-
+  margin: 0 0 12px;
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 12px;
+  line-height: 17px;
   font-weight: 500;
+  text-align: left;
 }
-
 
 /* =====================================================
    RANGE BOX
 ===================================================== */
 
-.range-box {
+.range-box-pref {
   position: relative;
-
   width: 100%;
-  height: 45px;
-
-  background: #111111;
-
-  border: 1px solid #777777;
-  border-radius: 8px;
+  height: 44px;
+  background: transparent;
+  border: none;
 }
-
 
 /* =====================================================
    RANGE TRACK
 ===================================================== */
 
-.range-track {
+.range-track-pref {
   position: absolute;
-
-  left: 11px;
-  right: 11px;
-
-  top: 24px;
-
-  height: 2px;
-
-  background: #888888;
-
-  border-radius: 10px;
+  left: 0;
+  right: 0;
+  top: 12px;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.24);
+  border-radius: 999px;
 }
-
-
 /* =====================================================
    ACTIVE RANGE
 ===================================================== */
 
-.range-active {
-  position: absolute;
-
+.range-active-pref {
+position: absolute;
   top: 0;
-
-  height: 2px;
-
-  background: #c13d88;
-
-  border-radius: 10px;
-
+  height: 3px;
+  background: linear-gradient(90deg, #b84882 0%, #7d2954 100%);
+  border-radius: 999px;
   z-index: 1;
-
   pointer-events: none;
 }
-
 
 /* =====================================================
    RANGE INPUT
 ===================================================== */
 
-.range-track input {
-  position: absolute;
-
-  top: -7px;
+.range-track-pref input[type="range"] {
+position: absolute;
+  top: -10px;
   left: 0;
-
   width: 100%;
-  height: 16px;
-
+  height: 22px;
   margin: 0;
   padding: 0;
-
   appearance: none;
   -webkit-appearance: none;
-
   border: 0;
-
   background: transparent;
-
   outline: none;
-
   pointer-events: none;
-
-  box-sizing: border-box;
 }
 
-
-/* =====================================================
-   LAYER MIN
-===================================================== */
-
-.range-track input:nth-of-type(1) {
+.range-track-pref input[type="range"]:nth-of-type(1) {
   z-index: 4;
 }
 
-
-/* =====================================================
-   LAYER MAX
-===================================================== */
-
-.range-track input:nth-of-type(2) {
+.range-track-pref input[type="range"]:nth-of-type(2) {
   z-index: 5;
 }
 
-
-/* =====================================================
-   INPUT FOCUS
-===================================================== */
-
-.range-track input:focus {
+.range-track-pref input[type="range"]:focus {
   outline: none;
 }
 
-
-/* =====================================================
-   WEBKIT TRACK
-===================================================== */
-
-.range-track input::-webkit-slider-runnable-track {
+.range-track-pref input[type="range"]::-webkit-slider-runnable-track {
   width: 100%;
-  height: 2px;
-
+  height: 3px;
   background: transparent;
-
   border: 0;
 }
 
-
-/* =====================================================
-   WEBKIT THUMB
-===================================================== */
-
-.range-track input::-webkit-slider-thumb {
+.range-track-pref input[type="range"]::-webkit-slider-thumb {
   appearance: none;
   -webkit-appearance: none;
-
-  width: 8px;
-  height: 8px;
-
-  margin-top: -3px;
-
-  border: 1px solid #ffffff;
-
+  width: 20px;
+  height: 20px;
+  margin-top: -8.5px;
+  border: 1px solid rgba(255, 196, 224, 0.55);
   border-radius: 50%;
-
-  background: #eeeeee;
-
+  background: radial-gradient(circle at 35% 30%, #b85889 0%, #6d274b 100%);
   cursor: pointer;
-
   pointer-events: auto;
-
-  box-sizing: border-box;
 }
 
-
-/* =====================================================
-   FIREFOX TRACK
-===================================================== */
-
-.range-track input::-moz-range-track {
+.range-track-pref input[type="range"]::-moz-range-track {
   width: 100%;
-  height: 2px;
-
+  height: 3px;
   background: transparent;
-
   border: 0;
 }
 
-
-/* =====================================================
-   FIREFOX THUMB
-===================================================== */
-
-.range-track input::-moz-range-thumb {
-  width: 8px;
-  height: 8px;
-
-  border: 1px solid #ffffff;
-
+.range-track-pref input[type="range"]::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border: 1px solid rgba(255, 196, 224, 0.55);
   border-radius: 50%;
-
-  background: #eeeeee;
-
+  background: radial-gradient(circle at 35% 30%, #b85889 0%, #6d274b 100%);
   cursor: pointer;
-
   pointer-events: auto;
-
-  box-sizing: border-box;
 }
-
 
 /* =====================================================
    VALUE CIRCLE
 ===================================================== */
 
-.range-value {
+.range-value-pref {
   position: absolute;
-
-  top: -8px;
-
-  width: 18px;
-  height: 18px;
-
+  top: -8.5px;
+  width: 20px;
+  height: 20px;
   display: flex;
-
   align-items: center;
   justify-content: center;
-
   border-radius: 50%;
-
-  background: #c13d88;
-
+  background: transparent;
   color: #ffffff;
-
-  font-size: 6px;
+  font-size: 8.5px;
   line-height: 1;
-
-  font-weight: 500;
-
+  font-weight: 600;
   transform: translateX(-50%);
-
   z-index: 8;
-
   pointer-events: none;
 }
 
-
-.range-value.min {
+.range-value-pref.min {
   z-index: 8;
 }
 
-
-.range-value.max {
+.range-value-pref.max {
   z-index: 9;
 }
-
 
 /* =====================================================
    RANGE LABELS
 ===================================================== */
 
-.range-labels {
+.range-labels-pref {
   position: absolute;
-
-  left: 11px;
-  right: 11px;
-
-  bottom: 5px;
-
+  left: 0;
+  right: 0;
+  bottom: 2px;
   display: flex;
-
   align-items: center;
   justify-content: space-between;
 }
 
-
-.value-preference {
-  color: #c5c5c5;
-
-  font-size: 6px;
-  line-height: 1;
-
+.value-preference-pref {
+  color: rgba(255, 255, 255, 0.45);
+  font-size: 10px;
+  line-height: 1.2;
   font-weight: 400;
 }
-
-
-/* =====================================================
-   BOTTOM BUTTON CONTAINER
-===================================================== */
-
-.bottom-btn-container {
-  position: fixed;
-
-  left: 0;
-  right: 0;
-  bottom: 0;
-
-  width: 100%;
-
-  display: flex;
-  justify-content: center;
-
-  padding: 0 17px 29px;
-
-  background: #0d0d0d;
-
-  z-index: 20;
-}
-
-
-/* =====================================================
-   BUTTON
-===================================================== */
-
-.preference-btn {
-  width: 100%;
-  max-width: 155px;
-
-  height: 25px;
-
-  padding: 0;
-
-  border: none;
-  border-radius: 4px;
-
-  background: #c13d88;
-
-  color: #ffffff;
-
-  font-size: 0.75rem;
-  line-height: 1;
-
-  font-weight: 600;
-
-  cursor: pointer;
-}
-
-
-.preference-btn:hover {
-  background: #c13d88;
-}
-
-
-.preference-btn:active {
-  transform: scale(0.99);
-}
-
-
-/* =====================================================
-   MOBILE 360px+
-===================================================== */
-
-@media (min-width: 360px) {
-
-  .preference-container {
-    padding-left: 17px;
-    padding-right: 17px;
-  }
-
-
-  .preference-container::before {
-    left: 17px;
-    width: 77px;
-  }
-
-
-  .preference-container::after {
-    right: 17px;
-  }
-
-
-  .header-preference h1 {
-    font-size: 15px;
-  }
-
-
-  .preference-font-sub-header {
-    font-size: 8px;
-  }
-
-
-  .preference-label {
-    font-size: 9px;
-  }
-
-
-  .range-box {
-    height: 46px;
-  }
-
-
-  .range-track {
-    left: 12px;
-    right: 12px;
-  }
-
-
-  .range-labels {
-    left: 12px;
-    right: 12px;
-  }
-
-
-  .value-preference {
-    font-size: 7px;
-  }
-}
-
-
-/* =====================================================
-   MOBILE 430px+
-===================================================== */
-
-@media (min-width: 430px) {
-
-  .preference-container {
-    width: 100%;
-    max-width: 430px;
-
-    margin: 0 auto;
-
-    padding-left: 20px;
-    padding-right: 20px;
-  }
-
-
-  .preference-container::before {
-    left: 20px;
-  }
-
-
-  .preference-container::after {
-    right: 20px;
-  }
-}
-
 
 /* =====================================================
    SECTIONS & QUESTION LAYOUT
 ===================================================== */
 
-.section-container {
+.quiz-container-pref {
+  width: 100%;
+  margin: 0 auto;
+}
+
+.section-container-pref {
   display: flex;
   flex-direction: column;
   width: 100%;
   margin-bottom: 1.5rem;
-  text-align: left;
+  text-align: center;
 }
 
-.question {
-  margin-bottom: 0.8em;
-  font-size: 13px;
-  color: #ffffff;
+.question-pref {
+  margin-top: 6px;
+  margin-bottom: 12px;
+  font-size: 12px;
+  line-height: 17px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.9);
+  text-align: center;
 }
 
-.label-container {
+.label-container-pref {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  margin-bottom: 1.5rem;
 }
 
 /* =====================================================
    RADIO / CHECKBOX OPTIONS
 ===================================================== */
 
-.radio-options {
+.radio-options-pref {
   display: flex;
   gap: 11px;
   width: 100%;
 }
 
-/* Option Box */
-.radio-option {
-  flex: 1;
-  height: 31px;
-
-  border: 1px solid #888;
-  border-radius: 6px;
-
-  background: #808080B2;
-  color: white;
-
+.radio-option-pref {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 32px;
+  padding: 0 10px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 999px;
+  background: linear-gradient(180deg, #4f5154 0%, #242527 55%, #3c3e41 100%);
+  color: rgba(255, 255, 255, 0.82);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.2), 0 4px 10px rgba(0, 0, 0, 0.45);
   display: flex;
   justify-content: center;
   align-items: center;
-
   font-size: 11px;
+  font-weight: 500;
   cursor: pointer;
-  transition: background-color 0.2s, border-color 0.2s;
+  white-space: nowrap;
+  transition: all 0.2s ease;
 }
 
-/* Maksimal 2 opsi per baris */
-.calc {
-  flex: 0 0 calc(50% - 0.25rem);
+.radio-option-pref:hover {
+  color: #ffffff;
+  filter: brightness(1.06);
 }
 
-/* Hilangkan input bawaan (Checkbox & Radio) */
-.radio-option input[type="checkbox"],
-.radio-option input[type="radio"] {
+.calc-pref {
+  flex: 0 0 calc(50% - 4px);
+  min-width: 0;
+}
+
+.radio-option-pref input[type="checkbox"],
+.radio-option-pref input[type="radio"] {
   appearance: none;
   -webkit-appearance: none;
   display: none;
 }
 
-/* Efek tombol ketika opsi dipilih (Checked) */
-.radio-option:has(input[type="checkbox"]:checked),
-.radio-option:has(input[type="radio"]:checked) {
-  background: #a83272;
-  border-color: #c13d88;
+.radio-option-pref:has(input[type="checkbox"]:checked),
+.radio-option-pref:has(input[type="radio"]:checked) {
+  background: linear-gradient(180deg, #9a476e 0%, #581e39 55%, #7c3556 100%);
+  border-color: rgba(255, 196, 224, 0.65);
+  color: #ffffff;
+  box-shadow: 0 0 14px rgba(154, 71, 110, 0.45);
+}
+
+/* =====================================================
+   BOTTOM BUTTON CONTAINER & BUTTONS
+===================================================== */
+
+.bottom-btn-container-pref {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(100% - 36px);
+  max-width: 394px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  z-index: 100;
+}
+
+.preference-btn-pref {
+  flex: 1;
+  max-width: 175px;
+  height: 34px;
+  padding: 0 12px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 999px;
+  background: linear-gradient(180deg, #56585b 0%, #252628 55%, #3f4144 100%);
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.22), 0 6px 14px rgba(0, 0, 0, 0.5);
+  transition: all 0.2s ease;
+}
+
+.preference-btn-pref.is-primary-pref {
+  background: linear-gradient(180deg, #2b382f 0%, #111613 55%, #1d2620 100%);
+  border-color: rgba(155, 194, 168, 0.42);
+  color: #ffffff;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.16), 0 6px 14px rgba(0, 0, 0, 0.55);
+}
+
+.preference-btn-pref:hover {
+  filter: brightness(1.08);
+  color: #ffffff;
+}
+
+.preference-btn-pref:active {
+  transform: scale(0.98);
+}
+
+/* =====================================================
+   TABLET / DESKTOP (min-width: 768px)
+===================================================== */
+
+@media (min-width: 768px) {
+  .preference-container-pref {
+    max-width: 430px;
+    min-height: 100dvh;
+    margin: 0 auto;
+    padding: 28px 20px 104px;
+    border-radius: 0;
+    border: none;
+    box-shadow: none;
+  }
+
+  .bottom-btn-container-pref {
+    max-width: 394px;
+    gap: 14px;
+  }
+
+  .preference-btn-pref {
+    max-width: 175px;
+    height: 36px;
+  }
 }

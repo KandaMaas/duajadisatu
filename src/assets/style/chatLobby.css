@@ -1,0 +1,191 @@
+/* Container Utama Chat Lobby */
+  .message-container {
+    width: 100%;
+    max-width: 430px;
+    height: 100dvh;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    /* background-color: #000000; */
+    color: #ffffff;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    position: fixed;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    overflow: hidden;
+    background-image: url("../images/Asset_UI_BG_Quiz.png");
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+  } 
+
+  /* HEADER */
+  .message-header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 20px;
+    background: transparent;
+    z-index: 100;
+  }
+
+  .back-btn {
+    position: absolute;
+    left: 20px;
+    background: rgba(255, 255, 255, 0.1);
+    border: none;
+    color: #ffffff;
+    font-size: 16px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+  }
+
+  .header-title {
+    font-size: 20px;
+    font-weight: 700;
+    margin: 0;
+    color: #ffffff;
+    letter-spacing: 0.5px;
+  }
+
+  /* LIST PESAN */
+  .message-list {
+    flex: 1;
+    margin-top: 80px;
+    margin-bottom: 20px;
+    overflow-y: auto;
+    padding: 16px 20px 16px 35px; /* Padding kiri sedikit dilebihkan untuk ruang avatar */
+    display: flex;
+    flex-direction: column;
+    gap: 24px; /* Jarak antar card diperbesar sedikit agar avatar tidak tumpang tindih */
+    scroll-behavior: smooth;
+  }
+
+  .message-list::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  .message-list::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 4px;
+  }
+
+  /* KARTU ITEM CHAT */
+  .message-item {
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding: 16px 16px 16px 50px; /* Padding kiri menyesuaikan posisi avatar yang keluar */
+    border-radius: 16px;
+    cursor: pointer;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.6);
+    transition: all 0.2s ease;
+  }
+
+  /* Warna Ungu jika ada pesan belum dibaca */
+  .message-item.unread {
+    background: linear-gradient(135deg, rgba(120, 35, 75, 0.9) 0%, rgba(55, 15, 35, 0.95) 100%);
+    border-color: rgba(224, 50, 115, 0.4);
+  }
+
+  /* Warna Hitam/Gelap jika sudah dibaca semua */
+  .message-item.read {
+    background : linear-gradient( to bottom,
+            #050505 -10%,
+            /* #ffffff 45%, */
+            #646464 100%)
+  ;
+  border-color: rgba(255, 255, 255, 0.1);
+  }
+
+  /* AVATAR MENJOROK KELUAR DI KIRI */
+  .avatar {
+    position: absolute;
+    left: -22px; /* Membuat avatar keluar melewati batas kiri card */
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    background-color: #b03a7c;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: bold;
+    color: #ffffff;
+    flex-shrink: 0;
+    overflow: hidden;
+    border: 2px solid rgba(255, 255, 255, 0.25);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+  }
+
+  /* KONTEN TEKS (NAMA & PREVIEW) */
+  .message-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+    padding-right: 10px;
+  }
+
+  .user-name {
+    font-size: 15px;
+    font-weight: 700;
+    color: #ffffff;
+    letter-spacing: 0.3px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .message-text {
+    margin: 0;
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.75);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    line-height: 1.3;
+  }
+
+  /* BAGIAN KANAN (WAKTU & BADGE) */
+  .message-right-meta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  .message-time {
+    font-size: 10px;
+    color: #25d366; /* Warna hijau penanda waktu seperti di screenshot */
+  }
+
+  .unread-badge {
+    background-color: #ff334b;
+    color: #ffffff;
+    border-radius: 50%;
+    min-width: 18px;
+    height: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    font-weight: bold;
+    padding: 0 4px;
+    box-shadow: 0 2px 6px rgba(255, 51, 75, 0.5);
+  }

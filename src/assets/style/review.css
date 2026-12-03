@@ -2,268 +2,321 @@
    REVIEW CONTAINER
 ===================================================== */
 
-.review-container {
-  width: 85%;
-  max-width: 390px;
-  min-height: 100vh;
-    
-  margin: 0 auto;
-  padding: 25px 16px 13px;
-
-  background: #050505;
-  color: white;
-
-  font-family: Arial, sans-serif;
-}
-
-
-
-/* =====================================================
-   TITLE
-===================================================== */
-
-.review-container h1 {
-  margin: 0 0 58px;
-
-  font-size: 1.25rem;
-  font-weight: 400;
-  line-height: 1.25;
-}
-
-/* =====================================================
-   SECTION
-===================================================== */
-
-.review-section {
+.review-container-rev {
   width: 100%;
-
-  margin: 0 0 51px;
+  max-width: 430px;
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding: 24px 18px 32px;
+  position: relative;
+  background:
+    radial-gradient(ellipse at 92% 94%, rgba(58, 125, 82, 0.34) 0%, rgba(5, 5, 5, 0) 48%),
+    radial-gradient(ellipse at 14% 96%, rgba(166, 56, 108, 0.34) 0%, rgba(5, 5, 5, 0) 48%),
+    radial-gradient(ellipse at 95% 4%, rgba(58, 125, 82, 0.24) 0%, rgba(5, 5, 5, 0) 45%),
+    #050505;
+  color: #ffffff;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  overflow-x: hidden;
 }
 
-.review-section h2 {
-  margin: 0 0  1em 0;
+/* =====================================================
+   HEADER & TITLE
+===================================================== */
 
-  font-size: 1rem;
+.review-header-rev {
+  text-align: center;
+  margin-bottom: 18px;
+}
+
+.review-container-rev h1 {
+  margin: 0 auto;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 25px;
+  color: #ffffff;
+  letter-spacing: -0.2px;
+}
+
+.review-subtitle-rev {
+  margin-top: 4px;
+  font-size: 12px;
+  line-height: 16px;
   font-weight: 400;
+  color: rgba(255, 255, 255, 0.85);
 }
 
+/* =====================================================
+   AVATAR
+===================================================== */
+
+.review-avatar-wrapper-rev {
+  display: flex;
+  justify-content: center;
+  margin-bottom: -44px;
+  position: relative;
+  z-index: 3;
+}
+
+.review-avatar-circle-rev {
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 1.5px solid rgba(255, 255, 255, 0.28);
+  background: radial-gradient(circle at 50% 35%, #5c5e61 0%, #242527 75%);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.review-avatar-img-rev {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.review-avatar-placeholder-rev {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+/* =====================================================
+   SECTION & CARD
+===================================================== */
+
+.review-section-rev {
+  width: 100%;
+  margin-bottom: 18px;
+}
+
+.review-card-rev {
+  padding: 52px 16px 14px;
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: linear-gradient(180deg, rgba(36, 37, 40, 0.72) 0%, rgba(12, 12, 14, 0.92) 100%);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.12), 0 10px 24px rgba(0, 0, 0, 0.55);
+}
+
+.review-section-head-rev {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.review-section-rev h2 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 20px;
+  color: #ffffff;
+}
 
 /* =====================================================
    DATA ROW
 ===================================================== */
 
-.review-data {
+.review-data-rev {
   width: 100%;
 }
 
-.review-row {
+.review-row-rev {
   width: 100%;
-  min-height: 22px;
-
+  min-height: 30px;
+  padding: 4px 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
-
-  border-bottom: 1px solid #393939;
+  gap: 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
 }
 
-.review-row > span{
+.review-row-rev:last-child {
+  border-bottom: none;
+}
+
+.review-row-rev > span {
   flex-shrink: 0;
-
-  color: #858585;
-
-  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.42);
+  font-size: 11px;
   font-weight: 400;
 }
 
-.units{
-    color: #858585 !important;
-    font-size: 0.75rem !important;
+.units-rev {
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 11px;
+  margin-left: 3px;
 }
 
 /* =====================================================
    INPUT DATA DIRI
 ===================================================== */
 
-.review-row input {
-  width: 58%;
-
-  padding: 0;
-
-  border: none;
+.review-row-rev input {
+  width: 60%;
+  padding: 2px 4px;
+  border: 1px solid transparent;
+  border-radius: 6px;
   outline: none;
-
   background: transparent;
-
-  color: white;
-
+  color: rgba(255, 255, 255, 0.86);
   text-align: right;
-
   font-family: inherit;
-  font-size: 0.75rem;
+  font-size: 11px;
   font-weight: 400;
 }
 
-.review-row input:disabled {
-  color: grey;
+.review-row-rev input:disabled {
+  color: rgba(255, 255, 255, 0.85);
   opacity: 1;
-
-  cursor: not-allowed;
+  cursor: default;
 }
 
-
-/* =====================================================
-   INPUT SAAT EDIT
-===================================================== */
-
-.review-row input:not(:disabled) {
-  border: none;
-  outline: none;
-  text-align: right;
+.review-row-rev input:not(:disabled) {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 196, 224, 0.45);
+  color: #ffffff;
 }
-
 
 /* =====================================================
    ANGKA + SATUAN
 ===================================================== */
 
-.review-value {
-  width: 58%;
-
+.review-value-rev {
+  width: 60%;
   display: flex;
   align-items: center;
   justify-content: flex-end;
 }
 
-.review-value input {
-  width: 35px;
+.review-value-rev input {
+  width: 44px;
+  padding: 2px 4px;
 }
 
-.review-value span {
-  margin-left: 3px;
-
-  color: white;
-
-  font-size: 7px;
+.review-value-rev span {
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 11px;
 }
-
 
 /* =====================================================
-   NORMAL ANSWER
+   TENTANG KAMU & PILLS GRID
 ===================================================== */
 
-.review-answer {
-  color: grey !important;
-
-  font-size: 7px !important;
-  font-weight: 400;
-
-  text-align: right;
+.tentang-section-rev {
+  margin-bottom: 22px;
 }
 
+.review-pills-grid-rev {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  width: 100%;
+}
+
+.review-pill-card-rev {
+  height: 30px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: linear-gradient(180deg, #4a4c4f 0%, #212224 55%, #383a3d 100%);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.18), 0 4px 10px rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.review-answer-rev {
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 10.5px;
+  font-weight: 400;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
 
 /* =====================================================
    DROPDOWN
 ===================================================== */
 
-.review-row select {
-  width: 58%;
-  height: 16px;
-
-  padding: 0 2px;
-
+.review-select-rev {
+  width: 100%;
+  height: 24px;
+  padding: 0 6px;
   border: none;
   outline: none;
-  border-radius: 2px;
-
-  background: #151515;
-  color: white;
-
+  border-radius: 999px;
+  background: transparent;
+  color: #ffffff;
   font-family: inherit;
-  font-size: 7px;
-
-  text-align: right;
-
+  font-size: 10.5px;
+  text-align: center;
   cursor: pointer;
 }
 
-.review-row select option {
-  background: #151515;
-  color: white;
-
-  font-size: 8px;
+.review-select-rev option {
+  background: #18191b;
+  color: #ffffff;
+  font-size: 11px;
 }
 
-
 /* =====================================================
-   EDIT BUTTON
+   EDIT BUTTON (GEAR ICON)
 ===================================================== */
 
-.review-edit-button {
-  display: block;
-
-  min-width: 24px;
-  height: 13px;
-
-  margin-top: 6px;
-  margin-left: auto;
-
-  padding: 0 5px;
-
+.review-edit-button-rev {
+  width: 24px;
+  height: 24px;
+  padding: 0;
   border: none;
-  border-radius: 5px;
-
-  background: #bd3d82;
-  color: white;
-
-  font-family: inherit;
-  font-size: 6px;
-  font-weight: 400;
-
+  border-radius: 50%;
+  background: transparent;
+  color: #c6538d;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   cursor: pointer;
+  transition: transform 0.2s ease, color 0.2s ease;
 }
 
-.review-edit-button:active {
-  transform: scale(0.96);
+.review-edit-button-rev.is-active-rev,
+.review-edit-button-rev:hover {
+  color: #ff9bc9;
 }
 
-
-/* =====================================================
-   TENTANG KAMU
-===================================================== */
-
-.tentang-section {
-  margin-bottom: 49px;
+.review-edit-button-rev:active {
+  transform: scale(0.94);
 }
-
 
 /* =====================================================
    SUBMIT
 ===================================================== */
 
-.review-submit {
+.review-submit-rev {
   display: block;
-
-  width: 100%;
-  height: 26px;
-
-  margin: 0;
-
-  border: none;
-  border-radius: 4px;
-
-  background: #bd3d82;
-  color: white;
-
+  width: 185px;
+  max-width: 100%;
+  height: 36px;
+  margin: 14px auto 0;
+  border: 1px solid rgba(155, 194, 168, 0.42);
+  border-radius: 999px;
+  background: linear-gradient(180deg, #2b382f 0%, #111613 55%, #1d2620 100%);
+  color: #ffffff;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.16), 0 6px 14px rgba(0, 0, 0, 0.55);
   font-family: inherit;
-  font-size: 7px;
-  font-weight: 400;
-
+  font-size: 12px;
+  font-weight: 500;
   cursor: pointer;
+  transition: all 0.2s ease;
 }
 
-.review-submit:active {
+.review-submit-rev:hover {
+  filter: brightness(1.08);
+}
+
+.review-submit-rev:active {
   transform: scale(0.98);
 }
-
-

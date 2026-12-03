@@ -1,105 +1,203 @@
-/* Radio Container (Tetap menggunakan nama class asli) */
-.radio-options {
+.questionnaire-form-qs {
+    width: 100%;
+    min-height: 100dvh;
+    position: relative;
+}
+
+.quiz-container-qs {
+    width: 100%;
+    max-width: 430px;
+    min-height: 100dvh;
+    margin: 0 auto;
+    padding: 24px 18px 92px;
+    /* position: relative; */
+    background-image: url("../images/Asset_UI_BG_Quiz.png");
+    color: #ffffff;
+    /* font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    align-items: center;
+    overflow-x: hidden;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    
+    
+}
+
+.header-quiz-qs {
+    margin-top: 6px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 5px;
+    width: 100%;
+}
+
+.header-quiz-qs h1 {
+    font-size: 20px;
+    line-height: 25px;
+    font-weight: 700;
+    color: #ffffff;
+    letter-spacing: -0.2px;
+}
+
+.sub-header-qs {
+    text-align: center;
+    font-size: 12px;
+    line-height: 16px;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+/* Wadah gambar/ilustrasi bersih tanpa border kotak */
+.quiz-illustration-box-qs {
+    width: 100%;
+    max-width: 240px;
+    min-height: 175px;
+    margin: 24px auto 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: rgba(255, 255, 255, 0.45);
+    font-size: 11px;
+}
+
+.quiz-illustration-box-qs img {
+    width: 100%;
+    max-width: 215px;
+    max-height: 195px;
+    object-fit: contain;
+    display: block;
+}
+
+.section-container-qs {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    margin: 6px auto 0;
+    text-align: center;
+}
+
+.question-qs {
+    margin-top: 6px;
+    margin-bottom: 14px;
+    font-size: 12px;
+    line-height: 17px;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.9);
+    text-align: center;
+}
+
+.label-container-qs {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+}
+
+.radio-options-qs {
     display: flex;
     gap: 11px;
     width: 100%;
 }
 
-/* Radio/Checkbox Option */
-.radio-option {
-    flex: 1;
-    height: 31px;
-
-    border: 1px solid #888;
-    border-radius: 6px;
-
-    background: #808080B2;
-    color: white;
- 
+.radio-option-qs {
+    flex: 1 1 0;
+    min-width: 0;
+    height: 32px;
+    padding: 0 10px;
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    border-radius: 999px;
+    background: linear-gradient(180deg, #4f5154 0%, #242527 55%, #3c3e41 100%);
+    color: rgba(255, 255, 255, 0.82);
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.2), 0 4px 10px rgba(0, 0, 0, 0.45);
     display: flex;
     justify-content: center;
     align-items: center;
-
     font-size: 11px;
+    font-weight: 500;
     cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.2s ease;
 }
 
-/* Maksimal 2 opsi per baris */
-.calc {
-    flex: 0 0 calc(50% - 0.25rem);
+.radio-option-qs:hover {
+    color: #ffffff;
+    filter: brightness(1.06);
 }
 
-/* Hilangkan checkbox bawaan */
-.radio-option input[type="checkbox"] {
+.calc-qs {
+    flex: 0 0 calc(50% - 4px);
+    min-width: 0;
+}
+
+.radio-option-qs input[type="checkbox"],
+.radio-option-qs input[type="radio"] {
     appearance: none;
     -webkit-appearance: none;
     display: none;
 }
 
-.question {
-    margin-bottom: 1em;
+.radio-option-qs:has(input[type="checkbox"]:checked),
+.radio-option-qs:has(input[type="radio"]:checked) {
+    background: linear-gradient(180deg, #9a476e 0%, #581e39 55%, #7c3556 100%);
+    border-color: rgba(255, 196, 224, 0.65);
+    color: #ffffff;
+    box-shadow: 0 0 14px rgba(154, 71, 110, 0.45);
 }
 
-/* Option yang dipilih (Ubah selector ke checkbox) */
-.radio-option:has(input[type="checkbox"]:checked) {
-    background: #a83272;
-    border-color: #c93d88;
+.next-pages-qs {
+    margin-top: 6px;
 }
 
-.section-container {
+.bottom-btn-container-qs {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: calc(100% - 36px);
+    max-width: 394px;
+    min-height: 36px;
     display: flex;
-    flex-direction: column;
-    width: 70%;
-    margin: 0 auto;
-    text-align: left;
-}
-
-.label-container {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-}
-
-/* button */
-.bottom-btn-container {
-  position: fixed;
-  bottom: 2.5rem;
-  left: 0;
-  right: 0;
-  width: 50%;
-  min-width: 300px;
-  max-width: 300px;
-  height: 1.5rem;
-  margin: auto ;
-  background: #BB4284;
-  z-index: 100;
-  border-radius: 20px;
-}
-
-.bottom-btn{
-    color: white;
-    width: 100%;
-    height: 2rem;
-    background-color: #BB4284;
-    display: flex;
-    align-items: center;
     justify-content: center;
-    margin: 0;
-    padding:0;
-    border: none;
-    cursor: pointer;
-    border-radius: 20px;
+    align-items: center;
+    gap: 12px;
+    z-index: 100;
 }
 
-.next-pages{
-    margin-top: 2rem;
+.bottom-button-qs {
+    width: 175px;
+    max-width: 100%;
+    height: 34px;
+    cursor: pointer;
+    background: linear-gradient(180deg, #2b382f 0%, #111613 55%, #1d2620 100%);
+    border: 1px solid rgba(155, 194, 168, 0.42);
+    border-radius: 999px;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 500;
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.16), 0 6px 14px rgba(0, 0, 0, 0.55);
+    transition: all 0.2s ease;
 }
 
-.bottom-button{
-    width: 100%;
-    height: 1.5rem;
-    cursor: pointer;
-    background-color: inherit;
-    border: none;
-    color: white;
+.bottom-button-qs:hover {
+    filter: brightness(1.08);
+}
+
+@media (min-width: 768px) {
+    .bottom-btn-container-qs {
+        justify-content: center;
+        gap: 16px;
+        max-width: 394px;
+    }
+
+    .bottom-button-qs {
+        width: 165px;
+        margin: 0;
+    }
 }

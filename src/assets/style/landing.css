@@ -1,31 +1,12 @@
-
-.landing-font{
-  font-family: "Alex Brush", cursive;
-   color: #fff;
-   font-size: 3rem;
-   /* text-align: center; */
-  }
 .landing-container{
-background-color: #08060d;
+background-image: url("../images/Asset_UI_BG_Landing_Page.png");
 width: 100%;
 /* max-width: 1200px; */
 height: 100vh;
- color: #fff;
-font-family: inter;
-}
-.header{
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  gap: 2.5em;
-}
-.header-landing{
-  color: #fff;
-  font-size: 16px;
-  text-align: center;
-  /* justify-self: end; */
-  /* align-self: flex-end; */
+color: #fff;
+background-repeat: no-repeat;
+background-size: cover;
+background-position: center;
 }
 .landing-body-container{
 display: flex;
@@ -36,24 +17,47 @@ height: 100vh;
 width: 70%;
 margin: 0 auto;
 max-width: 500px;
-
 }
+.header{
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 2em;
+}
+.header > h1{
+  font-size: 1.75em;
+  font-weight: 550;
+}
+.header-landing{
+  color: #fff;
+  font-size: 16px;
+  text-align: center;
+  letter-spacing: 2px;
+  /* justify-self: end; */
+  /* align-self: flex-end; */
+  
+}
+
 
 .landing-body-container > h1{
   font-weight: 100;
 }
 
-.landing-btn-container{
-    text-align: center;
-    /* color: red; */
-    padding: 0.5em;
-    border-radius: 12px;
-    width: 70%;
-    cursor: pointer;
-    background-color: #BB4284;
-    margin: 0 auto;
-
+.middle-container{
+  display: flex;
+  flex-direction: column;
+  margin: 0 auto;
+  text-align: center;
 }
+.middle-container > h1{
+  font-size: 1.75em;
+}
+
+.middle-container > p{
+  font-size: 1.0625em
+}
+
 .landing-button{
     width: 100%;
     cursor: pointer;
@@ -63,8 +67,27 @@ max-width: 500px;
     display: flex;
     justify-content: center ;
     align-items: center;
-
+    
 }
+
 .logo-hero{
   width: 15rem;
+}
+
+
+.landing-btn-container{
+    text-align: center;
+    /* color: red; */
+    padding: 0.5em;
+    border-radius: 12px;
+    width: 70%;
+    height: 2em;
+    cursor: pointer;
+    /* background-color: #BB4284; */
+    background : linear-gradient( to bottom,
+            #af8b99 0%,
+            /* #ffffff 45%, */
+            #77456a 100%);
+  
+    margin: 0 auto 4em auto;
 }

@@ -48,9 +48,16 @@
     filter: invert(1) brightness(2);
   }
 }
+@font-face{
+  font-family: 'Outfit';
+  src: url("../src/assets/fonts/Outfit-all.ttf");
+  font-weight: normal;
+  font-style: normal;
+}
 
 body {
   margin: 0;
+  font-family: "Outfit";
 }
 
 #root {

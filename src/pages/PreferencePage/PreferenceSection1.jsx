@@ -1,3 +1,4 @@
+import iconPS1 from "../../assets/images/Asset_UI_PS1.png"
 export default function PreferenceSection1({ handle, formData }) {
 
   const umurMinPosition =
@@ -98,40 +99,46 @@ export default function PreferenceSection1({ handle, formData }) {
 
 
   return (
-    <div className="bg-black preference-container">
+    <div className="bg-black preference-container-pref">
 
-      <header className="header-preference">
+      <header className="header-preference-pref">
 
         <h1>
-          What's You’re Looking For
+          What&apos;s You&apos;re Looking For
         </h1>
 
-        <p className="preference-font-sub-header">
+        <p className="preference-font-sub-header-pref">
           First step to finding your kind of connection
         </p>
 
       </header>
 
 
+      {/* [SLOT GAMBAR / ILUSTRASI PREFERENCE 1: Masukkan <img src={...} alt="..." /> milik Anda di sini] */}
+      <div className="preference-illustration-box-pref">
+        <img src={iconPS1} alt="iconPS1" />
+      </div>
+
+
       {/* =========================
           RANGE UMUR
       ========================= */}
 
-      <div className="range-section">
+      <div className="range-section-pref">
 
-        <label className="preference-label">
-          Range umur Pasangan Ideal Kamu
+        <label className="preference-label-pref">
+          Your ideal partner's age range:
         </label>
 
-        <div className="range-box">
+        <div className="range-box-pref">
 
-          <div className="range-track">
+          <div className="range-track-pref">
 
             <div
-              className="range-active"
+              className="range-active-pref"
               style={{
-                left: `${umurMinPosition}%`,
-                width: `${umurMaxPosition - umurMinPosition}%`
+                left: `calc(${umurMinPosition}% + ${10 - umurMinPosition * 0.2}px)`,
+                width: `calc(${umurMaxPosition - umurMinPosition}% - ${(umurMaxPosition - umurMinPosition) * 0.2}px)`
               }}
             />
 
@@ -163,9 +170,9 @@ export default function PreferenceSection1({ handle, formData }) {
             {/* ANGKA MIN */}
 
             <div
-              className="range-value min"
+              className="range-value-pref min"
               style={{
-                left: `${umurMinPosition}%`
+                left: `calc(${umurMinPosition}% + ${10 - umurMinPosition * 0.2}px)`
               }}
             >
               {formData.minUmur}
@@ -175,9 +182,9 @@ export default function PreferenceSection1({ handle, formData }) {
             {/* ANGKA MAX */}
 
             <div
-              className="range-value max"
+              className="range-value-pref max"
               style={{
-                left: `${umurMaxPosition}%`
+                left: `calc(${umurMaxPosition}% + ${10 - umurMaxPosition * 0.2}px)`
               }}
             >
               {formData.maxUmur}
@@ -186,14 +193,14 @@ export default function PreferenceSection1({ handle, formData }) {
           </div>
 
 
-          <div className="range-labels">
+          <div className="range-labels-pref">
 
-            <span className="value-preference">
-              18 thn
+            <span className="value-preference-pref">
+              18 Years old
             </span>
 
-            <span className="value-preference">
-              45 thn
+            <span className="value-preference-pref">
+              45 Years old
             </span>
 
           </div>
@@ -207,21 +214,21 @@ export default function PreferenceSection1({ handle, formData }) {
           RANGE TINGGI
       ========================= */}
 
-      <div className="range-section">
+      <div className="range-section-pref">
 
-        <label className="preference-label">
-          Range Tinggi Badan ideal kamu
+        <label className="preference-label-pref">
+          Your ideal partner's height range:
         </label>
 
-        <div className="range-box">
+        <div className="range-box-pref">
 
-          <div className="range-track">
+          <div className="range-track-pref">
 
             <div
-              className="range-active"
+              className="range-active-pref"
               style={{
-                left: `${tinggiMinPosition}%`,
-                width: `${tinggiMaxPosition - tinggiMinPosition}%`
+                left: `calc(${tinggiMinPosition}% + ${10 - tinggiMinPosition * 0.2}px)`,
+                width: `calc(${tinggiMaxPosition - tinggiMinPosition}% - ${(tinggiMaxPosition - tinggiMinPosition) * 0.2}px)`
               }}
             />
 
@@ -253,9 +260,9 @@ export default function PreferenceSection1({ handle, formData }) {
             {/* ANGKA MIN */}
 
             <div
-              className="range-value min"
+              className="range-value-pref min"
               style={{
-                left: `${tinggiMinPosition}%`
+                left: `calc(${tinggiMinPosition}% + ${10 - tinggiMinPosition * 0.2}px)`
               }}
             >
               {formData.minTinggi}
@@ -265,9 +272,9 @@ export default function PreferenceSection1({ handle, formData }) {
             {/* ANGKA MAX */}
 
             <div
-              className="range-value max"
+              className="range-value-pref max"
               style={{
-                left: `${tinggiMaxPosition}%`
+                left: `calc(${tinggiMaxPosition}% + ${10 - tinggiMaxPosition * 0.2}px)`
               }}
             >
               {formData.maxTinggi}
@@ -276,13 +283,13 @@ export default function PreferenceSection1({ handle, formData }) {
           </div>
 
 
-          <div className="range-labels">
+          <div className="range-labels-pref">
 
-            <span className="value-preference">
-              140cm
+            <span className="value-preference-pref">
+              140 cm
             </span>
 
-            <span className="value-preference">
+            <span className="value-preference-pref">
               200 cm
             </span>
 

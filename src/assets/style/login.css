@@ -1,29 +1,67 @@
-
+/* 
 .container-user-data{
   display: flex;
   flex-direction: column;
   width: 50%;
   margin: 0 auto;
   justify-content: flex-start;
-}
+} */
 .login-container{
   display: flex;
   flex-direction: column;
   justify-content:space-around;
-  
-  background-image: url("/src/assets/images/bg-1.png");
+  background-image: url("../images/Asset_UI_BG_Login.png");
   width: 100%;
   min-height: 100dvh;
   background-repeat: no-repeat;
   background-size: cover;
   background-position: center;
-  color: white
-}
-.header-login,.button-login,.footer{
   color: white;
-  width: 70%;
-  margin: 0 auto;
+  /* flex-wrap: nowrap; */
+  margin:auto;
+}
+.middle-login-container{
+  display: flex;
+  flex-direction: column;
+  gap:1em;
+}
+.middle-login-container > p{
+  font-size: 0.85em;
+  font-weight: 400;
+}
+.button-login{
+  /* background-image: url("/src/assets/images/Asset\ UI_Button\ Login.png"); */
+  /* background-position:center;
+  background-repeat: none;
+  background-size:cover;
+  background-attachment: fixed; */
+  /* margin-top: 300px; */
+  min-width: 250px;
+  max-width: 260px;
+  border-radius: 20px;
+  display: flex;
+  background : linear-gradient( to bottom,
+            #050505 -10%,
+            /* #ffffff 45%, */
+            #646464 100%);
+  border: 1px solid #aa8997;
+  }
+
+
+.g-logo{
+  width: 20px;
+  height: 1.5em;
+}
+.header-login{
+  color: white;
+  width: 100%;
+  margin: 0.5em  auto;
   max-width: 400px;
+}
+
+.button-login,.footer{
+  margin: 0 auto;
+  width: 70%;
 }
 .header-login > h1{
   font-size: 1.875rem;
@@ -31,7 +69,8 @@
 .header-login > p{
   font-size: 1rem;
   font-width: 400;
-  color: #c5c5c5
+  color: #c5c5c5;
+  
 }
 
 .hero-login {
@@ -41,5 +80,10 @@
     margin: 10% auto
 } 
 .footer{
-  font-size: 12px
+  font-size: 12px;
+  display: flex;
+  margin: 0 auto;
+
+}
+.footer > p {
 }

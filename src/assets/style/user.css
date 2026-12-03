@@ -5,55 +5,64 @@
 }
 
 body {
-    background: #0d0d0d;
-    color: white;
-    font-family: Arial, Helvetica, sans-serif;
-    min-height: 100vh;
+    background-color: #050505;
+    color: #ffffff;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    min-height: 100dvh;
 }
 
 .container {
     width: 100%;
     max-width: 430px;
-    min-height: 100vh;
-    margin: auto;
-    padding: 0 10px 20px;
+    min-height: 100dvh;
+    margin: 0 auto;
+    padding: 16px 20px 28px;
     position: relative;
+    background-image: url("../images/Asset_UI_BG_Isi_Profile.png");
+    overflow-x: hidden;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
 }
 
 /* Progress */
 
 .progress {
     position: absolute;
-    top: 0;
-    right: 10px;
+    top: 10px;
+    right: 16px;
     font-size: 10px;
-    color: #c5c5c5;
+    color: rgba(255, 255, 255, 0.45);
 }
 
 /* Header */
 
 .header {
-    padding-top: 18px;
+    padding-top: 10px;
+    text-align: center;
 }
 
 .header h1 {
-    font-size: 16px;
-    line-height: 18px;
-    font-weight: 600;
+    font-size: 20px;
+    line-height: 25px;
+    font-weight: 700;
+    color: #ffffff;
+    letter-spacing: -0.2px;
 }
 
 .header p {
-    margin-top: 3px;
-    font-size: 10px;
-    color: #bdbdbd;
+    margin-top: 6px;
+    font-size: 12px;
+    line-height: 16px;
+    color: rgba(255, 255, 255, 0.85);
 }
 
 /* Profile Photo */
 
 .photo-section {
-    width: 130px;
-    height: 130px;
-    margin: 22px auto 22px;
+    width: 112px;
+    height: 112px;
+    margin: 18px auto 20px;
     position: relative;
 }
 
@@ -61,42 +70,73 @@ body {
     width: 112px;
     height: 112px;
     border-radius: 50%;
-    background: #ef5ca3;
-
-    position: absolute;
-    top: 0;
-    left: 0;
-}
-
-.camera-button {
-    width: 29px;
-    height: 29px;
-    border-radius: 50%;
-    background: white;
-    color: #111;
-
-    position: absolute;
-    right: 0;
-    bottom: 18px;
-
+    background: radial-gradient(circle at 50% 35%, #5c5e61 0%, #2d2f32 62%, #1d1e20 100%);
+    border: 1.5px solid rgba(255, 255, 255, 0.22);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.65), inset 0 1px 2px rgba(255, 255, 255, 0.25);
+    overflow: hidden;
     display: flex;
     justify-content: center;
     align-items: center;
+    position: relative;
+}
 
-    font-size: 14px;
+.preview-photo-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    display: block;
+    position: relative;
+    z-index: 2;
+}
+
+.camera-button {
+    width: 112px;
+    height: 112px;
+    border-radius: 50%;
+    background: transparent;
+    color: rgba(235, 237, 240, 0.78);
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 3;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: color 0.2s ease, opacity 0.2s ease;
+}
+
+.camera-button:hover {
+    color: #ffffff;
+}
+
+/* Sembunyikan ikon kamera setelah foto dipilih */
+.camera-button.has-photo {
+    opacity: 0;
+}
+
+.camera-button.has-photo:hover {
+    opacity: 0.15;
+    background: rgba(0, 0, 0, 0.35);
+}
+
+.photo-file-input {
+    display: none;
 }
 
 /* Form */
 
 .form-group {
-    margin-bottom: 9px;
+    margin-bottom: 12px;
 }
 
 label {
     display: block;
     font-size: 12px;
-    margin-bottom: 5px;
-    color: #eeeeee;
+    font-weight: 500;
+    margin-bottom: 6px;
+    color: #f2f2f2;
     text-align: left;
 }
 
@@ -104,26 +144,26 @@ label {
 
 .gender-container {
     display: flex;
-    gap: 11px;
+    gap: 12px;
     width: 100%;
 }
 
 .gender {
     flex: 1;
-    height: 31px;
-
-    border: 1px solid #888;
-    border-radius: 6px;
-
-    background: #c9c9c9;
-    color: white;
-
-    font-size: 11px;
+    height: 36px;
+    margin-bottom: 0;
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    border-radius: 999px;
+    background: linear-gradient(180deg, #4f5154 0%, #262729 55%, #3d3f42 100%);
+    color: rgba(255, 255, 255, 0.82);
+    font-size: 12px;
+    font-weight: 500;
     cursor: pointer;
-
     display: flex;
     justify-content: center;
     align-items: center;
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.2), 0 4px 10px rgba(0, 0, 0, 0.45);
+    transition: all 0.2s ease;
 }
 
 /* Hilangkan radio button */
@@ -134,36 +174,46 @@ label {
     display: none;
 }
 
+.male {
+    background: linear-gradient(180deg, #4f5154 0%, #262729 55%, #3d3f42 100%);
+}
+
+.female {
+    background: linear-gradient(180deg, #4f5154 0%, #262729 55%, #3d3f42 100%);
+}
+
 /* Gender yang dipilih */
 
 .gender:has(input[type="radio"]:checked) {
-    background: #BB4284B2;
-    border-color: #c93d88;
+    background: linear-gradient(180deg, #9a476e 0%, #581e39 55%, #7c3556 100%);
+    border-color: rgba(255, 196, 224, 0.65);
+    color: #ffffff;
+    box-shadow: 0 0 14px rgba(154, 71, 110, 0.45);
 }
 
 /* Input */
 
 input {
     width: 100%;
-    height: 37px;
-
-    background: transparent;
-    border: 1px solid #a9a9a9;
-    border-radius: 6px;
-
-    color: white;
-    padding: 0 14px;
-
+    height: 38px;
+    background: linear-gradient(180deg, #4a4c4f 0%, #222325 52%, #3a3c3f 100%);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 999px;
+    color: #ffffff;
+    padding: 0 16px;
     font-size: 13px;
     outline: none;
+    box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.18), 0 4px 10px rgba(0, 0, 0, 0.4);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 input::placeholder {
-    color: #666;
+    color: rgba(255, 255, 255, 0.35);
 }
 
 input:focus {
-    border-color: #c54288;
+    border-color: rgba(255, 255, 255, 0.5);
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.12);
 }
 
 /* Tinggi Badan */
@@ -173,17 +223,17 @@ input:focus {
 }
 
 .input-with-unit input {
-    padding-right: 45px;
+    padding-right: 42px;
 }
 
 .input-with-unit span {
     position: absolute;
-    right: 13px;
+    right: 16px;
     top: 50%;
     transform: translateY(-50%);
-
-    color: #888;
-    font-size: 11px;
+    color: rgba(255, 255, 255, 0.45);
+    font-size: 12px;
+    pointer-events: none;
 }
 
 input[type="number"] {
@@ -205,65 +255,70 @@ input[type="number"]::-webkit-outer-spin-button {
 
 .instagram-input span {
     position: absolute;
-    left: 14px;
+    left: 16px;
     top: 50%;
     transform: translateY(-50%);
-
-    color: #777;
-    font-size: 14px;
+    color: rgba(255, 255, 255, 0.45);
+    font-size: 13px;
+    pointer-events: none;
 }
 
 .instagram-input input {
-    padding-left: 35px;
+    padding-left: 34px;
 }
 
 /* Button */
 
 .next-button {
-    width: calc(100% - 24px);
-    height: 40px;
-    bottom: 1rem;
-    margin: 100px 12px 0;
-
-    border: none;
-    border-radius: 6px;
-
-    background: #bd3f82;
-    color: white;
-    
-    font-size: 12px;
-    font-weight: 600;
-    position: sticky;
+    width: 165px;
+    height: 36px;
+    margin: 22px auto 0;
+    display: block;
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    border-radius: 999px;
+    background: linear-gradient(180deg, #56585b 0%, #252628 55%, #3f4144 100%);
+    color: rgba(255, 255, 255, 0.88);
+    font-size: 13px;
+    font-weight: 500;
     cursor: pointer;
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.22), 0 6px 14px rgba(0, 0, 0, 0.5);
+    transition: all 0.2s ease;
+}
+
+.next-button.is-ready {
+    background: linear-gradient(180deg, #2b382f 0%, #111613 55%, #1d2620 100%);
+    border-color: rgba(155, 194, 168, 0.42);
+    color: #ffffff;
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.16), 0 6px 14px rgba(0, 0, 0, 0.55);
 }
 
 .next-button:hover {
-    background: #d04b91;
+    filter: brightness(1.08);
+    color: #ffffff;
 }
 
 .next-button:active {
-    transform: scale(0.99);
+    transform: scale(0.98);
 }
 
 /* Mobile */
 
 @media (max-width: 350px) {
-
     .container {
-        padding-left: 10px;
-        padding-right: 10px;
+        padding-left: 14px;
+        padding-right: 14px;
     }
 
     .header h1 {
-        font-size: 16px;
+        font-size: 18px;
     }
 
     .photo-section {
-        margin-top: 20px;
-        margin-bottom: 20px;
+        margin-top: 14px;
+        margin-bottom: 16px;
     }
 
     .next-button {
-        margin-top: 95px;
+        margin-top: 18px;
     }
 }

@@ -1,0 +1,210 @@
+* {
+    box-sizing: border-box;
+  }
+
+  .chatroom-container {
+    width: 100%;
+    max-width: 430px;
+    height: 100dvh;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    background-color: #000000;
+    color: #ffffff;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    position: fixed;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    overflow: hidden;
+  }
+
+  /* HEADER - FIXED DI ATAS */
+  .chatroom-header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 20px;
+    background: transparent;
+    z-index: 100;
+  }
+
+  .chatroom-back-btn {
+    position: absolute;
+    left: 16px;
+    background: rgba(255, 255, 255, 0.1);
+    border: none;
+    color: #ffffff;
+    font-size: 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.5em;
+    height: 1.5em;
+    border-radius: 50%;
+  }
+
+  .chatroom-title {
+    font-size: 18px;
+    font-weight: 700;
+    margin: 0;
+    color: #ffffff;
+    letter-spacing: 0.5px;
+  }
+
+  /* BODY CHAT */
+  .chatroom-body {
+    flex: 1;
+    margin-top: 65px;
+    margin-bottom: 75px;
+    overflow-y: auto;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    scroll-behavior: smooth;
+  }
+
+  .chatroom-body::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  .chatroom-body::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 4px;
+  }
+
+  /* BUBBLE WRAPPER */
+  .chat-bubble-wrapper {
+    display: flex;
+    width: 100%;
+    align-items: flex-end;
+    gap: 10px;
+  }
+
+  .chat-bubble-wrapper.me {
+    justify-content: flex-end;
+  }
+
+  .chat-bubble-wrapper.them {
+    justify-content: flex-start;
+  }
+
+  /* AVATAR LAWAN BICARA DI AWAL CHAT */
+  .chatroom-avatar-initial {
+    width: 36px !important;
+    height: 36px !important;
+    min-width: 36px !important;
+    min-height: 36px !important;
+    border-radius: 50% !important;
+    flex-shrink: 0 !important;
+    overflow: hidden !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border: 1.5px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+  }
+
+  /* BUBBLE DESIGN */
+  .message-bubble {
+    max-width: 75%;
+    padding: 10px 14px 8px 14px;
+    border-radius: 16px;
+    display: flex;
+    flex-direction: column;
+    word-wrap: break-word;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  }
+
+  .message-bubble.me {
+    background: linear-gradient(135deg, #a7336b 0%, #681f44 100%);
+    color: #ffffff;
+    border-bottom-right-radius: 4px;
+  }
+
+  .message-bubble.them {
+    background : linear-gradient( to bottom,
+            #050505 -10%,
+            /* #ffffff 45%, */
+            #646464 100%);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-bottom-left-radius: 4px;
+  }
+
+  .message-text {
+    margin: 0 0 4px 0;
+    font-size: 13px;
+    line-height: 1.4;
+  }
+
+  .message-time {
+    font-size: 9px;
+    color: rgba(255, 255, 255, 0.6);
+    align-self: flex-end;
+  }
+
+  /* FOOTER / INPUT */
+  .chatroom-footer {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 75px;
+    padding: 12px 16px;
+    background: #000000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+  }
+
+  .chatroom-input-wrapper {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    background: linear-gradient(135deg, #353535 0%, #1a1a1a 100%);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 30px;
+    padding: 6px 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+  }
+
+  .chatroom-input-wrapper input {
+    flex: 1;
+    border: none;
+    outline: none;
+    background: transparent;
+    padding: 6px 8px;
+    font-size: 13px;
+    color: #ffffff;
+  }
+
+  .chatroom-input-wrapper input::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+  }
+
+  .chatroom-icon-btn {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    color: #ffffff;
+    padding: 6px;
+    opacity: 0.85;
+    transition: opacity 0.2s ease;
+  }
+
+  .chatroom-icon-btn:hover {
+    opacity: 1;
+  }
