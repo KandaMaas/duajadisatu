@@ -32,13 +32,13 @@ import { faSprayCan } from '@fortawesome/free-solid-svg-icons'
 
 function App() {
   const firebaseConfig = {
-    apiKey: "AIzaSyCtRla_F4L-Xnx6HDd0rNLjdTVlqWbdMPo",
-    authDomain: "duajadisatu-65767.firebaseapp.com",
-    projectId: "duajadisatu-65767",
-    storageBucket: "duajadisatu-65767.firebasestorage.app",
-    messagingSenderId: "460638294015",
-    appId: "1:460638294015:web:0c2a4e6f0212514e1fe1ca"
-  };
+  apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
+  authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN,
+  projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID,
+  storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET,
+  messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID,
+  appId: import.meta.env.VITE_FIREBASE_APP_ID,
+};
 
   const app = initializeApp(firebaseConfig);
   const auth = getAuth(app)
