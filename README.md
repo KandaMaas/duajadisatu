@@ -1,16 +1,13 @@
-# React + Vite
+# Dua Jadi Satu (`duajadisatu`)
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A matchmaking web application featuring a multi-step onboarding flow, personality and lifestyle questionnaire, partner preference configuration, pre-submission data review, and matching/chat screens.
 
-Currently, two official plugins are available:
+## Key Features
+* **Multi-Step Onboarding Flow:** Profile setup (`UserData`), interactive questionnaire (`Questionnaire`), partner preference settings (`PreferenceUser`), and final data review (`ReviewData`).
+* **Structured Questionnaire & Preferences:** Selection of communication style, free-time activities, food preferences, weekend routines, hobbies, love languages, as well as age and height ranges.
+* **Data Review & Inline Editing:** Summary of user details and responses before submission, with edit support to update information.
+* **Matching & Chat Flow:** Match output screen, countdown view, and chat screens.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## Tech Stack
+* **Frontend:** React, JavaScript, HTML5, CSS3
+* **Backend & Storage:** Firebase (Authentication & Firestore) and Supabase
